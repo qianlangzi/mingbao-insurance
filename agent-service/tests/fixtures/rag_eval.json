@@ -1,0 +1,14 @@
+[
+  {"question":"交三是什么意思", "expected_ids":["险种口语速查:3"]},
+  {"question":"车子刚买二手的要交什么证明", "expected_ids":["场景口语:10","典型场景追问:8"]},
+  {"question":"电动汽车需要补充电池的信息吗", "expected_ids":["收集规则:9","话术条目模板:9"]},
+  {"question":"车子还在还贷款要告诉你银行名字吗", "expected_ids":["典型场景追问:9","出单必收字段:33","场景口语:11"]},
+  {"question":"公司买的车需要收哪些企业资料", "expected_ids":["典型场景追问:26","典型场景追问:10"]},
+  {"question":"出险多了会影响优惠吗", "expected_ids":["话术条目模板:8","典型场景追问:24"]},
+  {"question":"二手车", "expected_ids":["场景口语:10","典型场景追问:8"]},
+  {"question":"新能源车需要确认电池类型和是否营运吗", "expected_ids":["收集规则:9"]},
+  {"question":"番茄炒蛋怎么做", "expected_ids":[]},
+  {"question":"火星有几个卫星", "expected_ids":[]},
+  {"question":"春节哪天放假", "expected_ids":[]},
+  {"question":"保额和保费有什么区别", "expected_ids":[]}
+]

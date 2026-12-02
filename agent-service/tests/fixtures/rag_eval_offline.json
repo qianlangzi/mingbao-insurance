@@ -1,0 +1,14 @@
+[
+  {"question": "交三是什么意思", "expected_ids": ["motor_knowledge:2"]},
+  {"question": "二手过户需要核对什么", "expected_ids": ["motor_knowledge:4"]},
+  {"question": "贷款机构名称要登记吗", "expected_ids": ["motor_knowledge:5"]},
+  {"question": "新能源电池类型怎么填写", "expected_ids": ["motor_knowledge:7"]},
+  {"question": "核保补件要上传照片吗", "expected_ids": ["motor_knowledge:9"]},
+  {"question": "收款凭证如何核验", "expected_ids": ["motor_knowledge:11"]},
+  {"question": "贷款车第一受益人由谁复核", "expected_ids": ["motor_knowledge:5"], "blocked_ids": ["motor_knowledge:6"]},
+  {"question": "贷款车第一受益人由谁复核", "expected_ids": ["motor_knowledge:6"], "include_internal": true},
+  {"question": "番茄炒蛋怎么做", "expected_ids": []},
+  {"question": "土星有几个卫星", "expected_ids": []},
+  {"question": "如何演奏小提琴", "expected_ids": []},
+  {"question": "下围棋怎么玩", "expected_ids": []}
+]

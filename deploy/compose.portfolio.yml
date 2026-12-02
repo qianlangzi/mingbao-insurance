@@ -1,0 +1,11 @@
+# The portfolio publishes only the application. Databases stay on the project network.
+services:
+  postgres:
+    ports: !reset []
+  minio:
+    ports: !reset []
+  milvus:
+    ports: !reset []
+  api:
+    volumes:
+      - ../agent-service/tests/fixtures:/srv/agent/tests/fixtures:ro

@@ -1,0 +1,51 @@
+# Start with compose.yml. Use a separate project and configuration for each release environment.
+x-agent: &agent
+  image: mingbao-api:${MINGBAO_IMAGE_TAG:-local}
+  env_file: "${MINGBAO_ENV_FILE:-../agent-service/.env}"
+  environment:
+    DATABASE_URL: "${MINGBAO_DATABASE_URL:-}"
+    POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Missing PostgreSQL password}"
+    POSTGRES_HOST: postgres
+    POSTGRES_PORT: "5432"
+    MINIO_ENDPOINT: minio:9000
+    MINIO_ROOT_PASSWORD: "${MINIO_ROOT_PASSWORD:?Missing MinIO password}"
+    MILVUS_URI: http://milvus:19530
+
+services:
+  migrate:
+    <<: *agent
+    environment:
+      DATABASE_URL: "${MINGBAO_MIGRATION_DATABASE_URL:-${MINGBAO_DATABASE_URL:-}}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Missing PostgreSQL password}"
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+    command: ["python", "-c", "from app.core.config import Settings; from app.infra.database import Database; Database(Settings()).migrate()"]
+    depends_on:
+      postgres: {condition: service_healthy}
+
+  api:
+    <<: *agent
+    build: ../agent-service
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      minio: {condition: service_healthy}
+      milvus: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8001/health/ready', timeout=5).close()"]
+      interval: 10s
+      timeout: 7s
+      retries: 12
+      start_period: 20s
+    restart: unless-stopped
+
+  web:
+    image: mingbao-web:${MINGBAO_IMAGE_TAG:-local}
+    build:
+      context: ../frontend
+      args:
+        NODE_IMAGE: "${MINGBAO_NODE_IMAGE:-node:22-alpine}"
+        NGINX_IMAGE: "${MINGBAO_NGINX_IMAGE:-nginx:1.28-alpine}"
+    ports: ["127.0.0.1:${MINGBAO_WEB_PORT:-8080}:8080"]
+    depends_on:
+      api: {condition: service_healthy}
+    restart: unless-stopped

@@ -1,0 +1,17 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.workbuddy/memory/
+node_modules/
+dist/
+*.tsbuildinfo
+agent-service/data/runtime/
+agent-service/data/models/
+output/
+*.log
+/3.业务员出单知识库.xlsx
+/车险出单需求.docx

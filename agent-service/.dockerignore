@@ -1,0 +1,15 @@
+**
+!pyproject.toml
+!uv.lock
+!alembic.ini
+!app/
+!app/**
+!config/
+!config/rates.json
+!migrations/
+!migrations/**
+!scripts/
+!scripts/index_knowledge.py
+!scripts/check_models.py
+!scripts/evaluate_rag.py
+**/__pycache__/
