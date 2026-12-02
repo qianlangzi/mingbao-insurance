@@ -111,7 +111,7 @@ def up():
     checksum = hashlib.sha256((ROOT / "agent-service" / CORPUS).read_bytes()).hexdigest()
     create_environment()
     # Build the image first because the migration service uses the same tagged API image.
-    compose("build", "api", "web")
+    compose("build", "api", "web", "minio")
     compose("up", "-d", "--wait", "--wait-timeout", "240")
     compose(
         "exec",

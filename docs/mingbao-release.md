@@ -8,10 +8,10 @@
 
 1. 运行 `python scripts/bootstrap.py` 生成本地基础设施配置。按 `agent-service/.env.example` 配置 `agent-service/.env`，或用 `MINGBAO_ENV_FILE` 指定测试配置文件。
 2. 用合成资料试用时设置 `PROVIDER_MODE=demo`、`DEMO_ALLOWED=true` 和 `RAG_GENERATION=extractive`。演示环境与正式环境使用独立数据、索引和账号。
-3. 在仓库根目录依次执行下面命令。迁移服务将先执行 Alembic，API 检查数据库版本后就绪，Nginx 在本机端口提供工作台。
+3. 在仓库根目录依次执行下面命令。MinIO 镜像从固定的上游源码版本构建。迁移服务先执行 Alembic，API 检查数据库版本后就绪，Nginx 在本机端口提供工作台。[MinIO 社区版分发方式](https://github.com/minio/minio#source-only-distribution)
 
 ```powershell
-docker compose --env-file deploy/.env -f deploy/compose.yml -f deploy/compose.app.yml build api web
+docker compose --env-file deploy/.env -f deploy/compose.yml -f deploy/compose.app.yml build api web minio
 docker compose --env-file deploy/.env -f deploy/compose.yml -f deploy/compose.app.yml up -d --wait
 Invoke-WebRequest http://127.0.0.1:8080/health/ready
 ```
